@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopee Dashboard - LINE Notification</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .notification-card {
+            max-width: 600px;
+            width: 100%;
+            border-radius: 15px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        .card-header {
+            background: linear-gradient(135deg, #ee4d2d 0%, #ff7337 100%);
+            color: white;
+            border-radius: 15px 15px 0 0 !important;
+        }
+        .btn-send {
+            background: linear-gradient(135deg, #ee4d2d 0%, #ff7337 100%);
+            border: none;
+            color: white;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: transform 0.2s;
+        }
+        .btn-send:hover {
+            transform: translateY(-2px);
+            color: white;
+            background: linear-gradient(135deg, #d43a1f 0%, #e6622a 100%);
+        }
+        .form-label {
+            font-weight: 500;
+            color: #495057;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card notification-card mx-auto">
+            <div class="card-header py-4">
+                <h4 class="mb-0 text-center">
+                    <i class="bi bi-bell"></i> LINE Notification Sender
+                </h4>
+                <p class="mb-0 text-center text-white-50 small mt-2">Shopee Seller Dashboard - Proof of Concept</p>
+            </div>
+            <div class="card-body p-4">
+                {% with messages = get_flashed_messages(with_categories=true) %}
+                    {% if messages %}
+                        {% for category, message in messages %}
+                            <div class="alert alert-{{ category }} alert-dismissible fade show" role="alert">
+                                {{ message }}
+                                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                            </div>
+                        {% endfor %}
+                    {% endif %}
+                {% endwith %}
+                
+                <form action="{{ url_for('send_notification') }}" method="POST">
+                    <div class="mb-4">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea 
+                            class="form-control" 
+                            id="message" 
+                            name="message" 
+                            rows="5" 
+                            placeholder="Enter your notification message here..."
+                            required
+                        ></textarea>
+                        <div class="form-text">This message will be sent to your LINE account via LINE Messaging API.</div>
+                    </div>
+                    
+                    <div class="d-grid gap-2">
+                        <button type="submit" class="btn btn-send">
+                            <i class="bi bi-send"></i> Send Notification
+                        </button>
+                    </div>
+                </form>
+            </div>
+            <div class="card-footer text-center text-muted py-3">
+                <small>Powered by Flask & LINE Messaging API</small>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
